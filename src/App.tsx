@@ -195,6 +195,26 @@ function App() {
 
   return (
     <div className="app">
+      {/* Loading Overlay */}
+      {isProcessing && (
+        <div className="loading-overlay">
+          <div className="loading-content">
+            <div className="loading-spinner"></div>
+            <h2 className="loading-title">Analyzing Support Tickets</h2>
+            <p className="loading-message">
+              {selectedMethod === 'llm' 
+                ? 'AI analysis in progress. This may take 1-2 minutes for comprehensive insights...'
+                : 'Processing tickets using keyword analysis...'}
+            </p>
+            <div className="loading-details">
+              <p>📊 Analyzing {tickets.length} tickets</p>
+              <p>🔍 Method: {selectedMethod === 'llm' ? 'AI-Powered Analysis' : 'Keyword-Based Analysis'}</p>
+              <p>⏱️ Please wait while we generate your weekly summary</p>
+            </div>
+          </div>
+        </div>
+      )}
+
       <header className="app-header">
         <div className="header-content">
           <div className="brand">
@@ -242,8 +262,12 @@ function App() {
               </button>
             )}
             
-            {currentStep === 'input' && tickets.length > 0 && (
-              <button onClick={nextStep} className="nav-button next-button">
+            {currentStep === 'input' && (
+              <button 
+                onClick={nextStep} 
+                disabled={tickets.length === 0}
+                className={`nav-button next-button ${tickets.length === 0 ? 'disabled' : ''}`}
+              >
                 Next →
               </button>
             )}
