@@ -145,6 +145,12 @@ function App() {
     setSummary('')
     setMethodUsed('')
     setCurrentStep('input')
+    
+    // Clear file input
+    const fileInput = document.getElementById('file-upload') as HTMLInputElement
+    if (fileInput) {
+      fileInput.value = ''
+    }
   }
 
   const nextStep = () => {
@@ -275,6 +281,14 @@ function App() {
 
               {inputMethod === 'file' && (
                 <div className="file-upload-container">
+                  {(tickets.length > 0 || inputError || validationResult) && (
+                    <div className="file-upload-header">
+                      <span className="file-upload-title">File Upload</span>
+                      <button onClick={clearData} className="clear-button">
+                        🗑️ Clear
+                      </button>
+                    </div>
+                  )}
                   <input
                     type="file"
                     accept=".json,application/json"
