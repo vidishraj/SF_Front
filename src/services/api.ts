@@ -29,6 +29,14 @@ export interface ProcessTicketsResponse {
   success: boolean;
   summary: string;
   ticket_count: number;
+  method_used: string;
+  available_methods: string[];
+}
+
+export interface AnalysisMethodsResponse {
+  success: boolean;
+  methods: string[];
+  default_method: string;
 }
 
 export const apiService = {
@@ -37,8 +45,17 @@ export const apiService = {
     return response.data;
   },
 
-  async processTickets(tickets: Ticket[]): Promise<ProcessTicketsResponse> {
-    const response = await api.post('/process-tickets', { tickets });
+  async getAnalysisMethods(): Promise<AnalysisMethodsResponse> {
+    const response = await api.get('/analysis-methods');
+    return response.data;
+  },
+
+  async processTickets(tickets: Ticket[], method?: string): Promise<ProcessTicketsResponse> {
+    const payload: { tickets: Ticket[]; method?: string } = { tickets };
+    if (method) {
+      payload.method = method;
+    }
+    const response = await api.post('/process-tickets', payload);
     return response.data;
   },
 };
